@@ -1,26 +1,897 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Academy of Innovation — walnut halls, parchment light, crimson & antique gold */
+  --background: #0a0807;
+  --surface-walnut: #120d0a;
+  --parchment: #e8dcc4;
+  --foreground: #f6f1e6;
+  --foreground-muted: rgba(246, 241, 230, 0.5);
+  --accent: #c9a962;
+  --accent-2: #a51c30;
+  --accent-emerald: #0f2d24;
+  --accent-bronze: #6b4a2e;
+  --candle-amber: #c4783a;
+  --navy-mist: #0c1218;
+  --ring: rgba(201, 169, 98, 0.45);
+  --card-border: rgba(201, 169, 98, 0.12);
+
+  /* layout */
+  --shell-max: 87.5rem; /* 1400px */
+  --nav-h: 4.5rem; /* 72px */
+
+  /* rhythm */
+  --space-section-y: clamp(3.75rem, 10vw, 7.5rem);
+  --space-section-y-lg: clamp(4.75rem, 9vw, 8.75rem);
+  --space-gutter-x: clamp(1rem, 4vw, 2.75rem);
+
+  /* radii — wireframe: cards 24px, buttons 18px, inputs 20px */
+  --radius-sm: 0.75rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
+
+  /* shadows */
+  --shadow-soft: 0 24px 80px -48px rgba(0, 0, 0, 0.88);
+  --shadow-candle-glow: 0 0 52px -14px rgba(201, 169, 98, 0.28);
+  --shadow-crimson-mist: 0 0 48px -16px rgba(165, 28, 48, 0.22);
+
+  /* motion (organic “human” pacing) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-organic: cubic-bezier(0.33, 1, 0.68, 1);
+
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(165, 28, 48, 0.35);
+  color: var(--foreground);
+}
+
+/* Section vertical rhythm + horizontal gutter */
+.section-rhythm {
+  padding-block: var(--space-section-y);
+  padding-inline: var(--space-gutter-x);
+}
+
+/* Scroll offset for fixed 72px navbar */
+.scroll-mt-nav {
+  scroll-margin-top: calc(var(--nav-h) + 0.75rem);
+}
+
+@media (min-width: 640px) {
+  .scroll-mt-nav {
+    scroll-margin-top: calc(var(--nav-h) + 1rem);
+  }
+}
+
+.shell-max {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+}
+
+/* Living hall: aged paper grain + warm air (no SaaS grid) */
+@keyframes parchment-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.global-bg-academy {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 120% 70% at 50% -15%, rgba(201, 169, 98, 0.09), transparent 52%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(15, 45, 36, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 10% 60%, rgba(107, 74, 46, 0.12), transparent 50%),
+    linear-gradient(180deg, rgba(18, 13, 10, 0.85) 0%, transparent 42%),
+    repeating-linear-gradient(
+      -8deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.025) 3px,
+      rgba(0, 0, 0, 0.025) 4px
+    );
+  animation: parchment-breathe 22s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+  .global-bg-academy {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .global-bg-academy {
+    animation: none;
+  }
+}
+
+/* Cinematic light shafts — very low contrast */
+.academy-light-beams {
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(246, 241, 230, 0.03) 22%,
+    transparent 28%,
+    transparent 48%,
+    rgba(201, 169, 98, 0.04) 58%,
+    transparent 68%,
+    transparent 82%,
+    rgba(165, 28, 48, 0.025) 90%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+@media (max-width: 767px) {
+  .academy-light-beams {
+    opacity: 0.22;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-rhythm {
+    padding-block: var(--space-section-y-lg);
+  }
+}
+
+@media (min-width: 1536px) {
+  .section-rhythm {
+    padding-inline: 3rem;
+  }
+}
+
+/* Display type: academic serif headings */
+.font-display {
+  font-family: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+  letter-spacing: -0.012em;
+  font-feature-settings: "kern" 1, "liga" 1;
+  line-height: 1.1;
+}
+
+/* Section chamber label — minimal prestige kicker */
+.section-hall-kicker {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--accent) 72%, var(--foreground-muted));
+}
+
+@media (min-width: 640px) {
+  .section-hall-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+  }
+}
+
+/* Cinematic intro / hero gold type */
+.cinematic-gold-title {
+  color: #f6f1e6;
+  text-shadow:
+    0 0 40px rgba(201, 169, 98, 0.35),
+    0 0 80px rgba(165, 28, 48, 0.15),
+    0 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cinematic-gold-subtitle {
+  color: color-mix(in oklab, var(--foreground) 88%, var(--accent));
+  text-shadow:
+    0 0 28px rgba(201, 169, 98, 0.22),
+    0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+@keyframes ink-line-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.65;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.research-ink-block {
+  animation: ink-line-reveal 0.9s var(--ease-organic) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .research-ink-block {
+    animation: none;
+    clip-path: none;
+  }
+}
+
+/* Houses of Mastery — per-house atmosphere */
+.house-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.45s var(--ease-organic),
+    border-color 0.4s var(--ease-organic),
+    transform 0.45s var(--ease-organic);
+}
+
+.house-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-organic);
+  background: radial-gradient(
+    120% 80% at 80% 0%,
+    color-mix(in oklab, var(--house-glow, var(--accent)) 22%, transparent),
+    transparent 55%
+  );
+}
+
+.house-card:hover::before {
+  opacity: 1;
+}
+
+.house-card[data-house="logic"] {
+  --house-glow: #c9a962;
+  border-color: color-mix(in oklab, #c9a962 28%, var(--card-border));
+}
+
+.house-card[data-house="builders"] {
+  --house-glow: #5a8a7a;
+  border-color: color-mix(in oklab, #5a8a7a 26%, var(--card-border));
+}
+
+.house-card[data-house="creation"] {
+  --house-glow: #a51c30;
+  border-color: color-mix(in oklab, #a51c30 24%, var(--card-border));
+}
+
+.house-card[data-house="vision"] {
+  --house-glow: #d4a84b;
+  border-color: color-mix(in oklab, #d4a84b 26%, var(--card-border));
+}
+
+@media (max-width: 767px) {
+  .house-card:hover::before {
+    opacity: 0.35;
+  }
+}
+
+/* Hall of Recognition — vaulted chamber */
+.academy-recognition-hall {
+  position: relative;
+}
+
+.academy-recognition-hall::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 42% at 50% 0%, rgba(201, 169, 98, 0.12), transparent 62%),
+    radial-gradient(ellipse 40% 35% at 12% 80%, rgba(165, 28, 48, 0.06), transparent 55%),
+    radial-gradient(ellipse 38% 32% at 88% 75%, rgba(15, 45, 36, 0.1), transparent 55%);
+  opacity: 0.85;
+}
+
+@keyframes spotlight-sway {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateX(-4%) scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateX(4%) scale(1.03);
+  }
+}
+
+.academy-spotlight {
+  animation: spotlight-sway 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-spotlight {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* Premium primary / ghost buttons (shared) */
+.btn-premium-primary {
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.45s var(--ease-organic),
+    box-shadow 0.45s var(--ease-organic),
+    background-color 0.35s ease;
+}
+
+.btn-premium-primary:hover {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent),
+    var(--shadow-candle-glow);
+}
+
+.btn-premium-ghost {
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.45s var(--ease-organic),
+    border-color 0.4s var(--ease-organic),
+    background-color 0.4s var(--ease-organic),
+    box-shadow 0.45s var(--ease-organic);
+}
+
+.btn-premium-ghost:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 18%, rgba(255, 255, 255, 0.08)),
+    0 18px 50px -36px rgba(165, 28, 48, 0.14);
+}
+
+/* Academy seal — engraved metal, warm gold on hover */
+.btn-academy-seal {
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in oklab, var(--accent) 36%, transparent);
+  background: linear-gradient(
+    168deg,
+    color-mix(in oklab, var(--surface-walnut) 70%, black) 0%,
+    color-mix(in oklab, var(--background) 88%, var(--accent-bronze)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 230, 0.07),
+    0 0 0 1px rgba(0, 0, 0, 0.42);
+  transition:
+    transform 0.45s var(--ease-organic),
+    box-shadow 0.45s var(--ease-organic),
+    border-color 0.4s var(--ease-organic);
+}
+
+.btn-academy-seal::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: calc(var(--radius-md) - 2px);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.btn-academy-seal:hover {
+  border-color: color-mix(in oklab, var(--accent) 58%, white 12%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 230, 0.1),
+    0 0 0 1px color-mix(in oklab, var(--accent) 24%, transparent),
+    var(--shadow-candle-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  .project-border-shine {
+    animation: none !important;
+  }
+}
+
+@keyframes border-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.project-border-shine {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(201, 169, 98, 0.16),
+    rgba(165, 28, 48, 0.09),
+    rgba(15, 45, 36, 0.14),
+    rgba(255, 255, 255, 0.05)
+  );
+  background-size: 220% 220%;
+  animation: border-shine 18s linear infinite;
+}
+
+.input-glow-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(201, 169, 98, 0.12),
+    rgba(165, 28, 48, 0.09),
+    rgba(15, 45, 36, 0.1),
+    rgba(255, 255, 255, 0.04)
+  );
+  background-size: 200% 200%;
+  padding: 1px;
+  transition:
+    opacity 0.5s var(--ease-organic),
+    box-shadow 0.55s var(--ease-organic);
+  opacity: 0.55;
+}
+
+.input-glow-wrap:focus-within {
+  opacity: 1;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent), var(--shadow-candle-glow);
+}
+
+.input-glow-wrap .input-glow-inner {
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: color-mix(in oklab, var(--background) 92%, white);
+}
+
+/* Nav link underline (premium, minimal) */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--accent) 55%, white 20%),
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.45s var(--ease-organic);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Lead project / spotlight — GPU-friendly, subtle */
+.content-emphasis > div {
+  filter: drop-shadow(0 0 36px rgba(201, 169, 98, 0.18));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content-emphasis > div {
+    filter: none;
+  }
+}
+
+.achievement-spotlight .rounded-3xl {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 16%, transparent),
+    0 28px 80px -48px rgba(165, 28, 48, 0.12);
+}
+
+/* Hall of Recognition — framed certificate cards */
+.certificate-card {
+  position: relative;
+  border-radius: 1.35rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--background) 88%, white 4%) 0%,
+    color-mix(in oklab, var(--background) 94%, var(--accent-emerald)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px color-mix(in oklab, var(--accent) 12%, transparent),
+    0 20px 56px -40px rgba(0, 0, 0, 0.65);
+}
+
+.certificate-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(1.35rem - 1px);
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 767px) {
+  .certificate-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 0 1px color-mix(in oklab, var(--accent) 8%, transparent),
+      0 12px 40px -28px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* Harvard-style research memorandum surface */
+.research-paper-shell {
+  border-radius: 0.375rem 0.55rem 0.55rem 0.375rem;
+  transition:
+    border-color 0.35s var(--ease-organic),
+    box-shadow 0.45s var(--ease-organic);
+}
+
+@media (min-width: 768px) {
+  .research-paper-shell {
+    border-radius: 0.4rem 0.65rem 0.65rem 0.4rem;
+  }
+}
+
+/* Innovation lab — research artifact frame */
+.lab-artifact-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.lab-artifact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-organic);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--accent) 22%, transparent),
+    0 0 40px -18px rgba(196, 163, 90, 0.12);
+}
+
+.lab-artifact-card:hover::after {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .lab-artifact-card::after {
+    display: none;
+  }
+}
+
+/* Subtle “magic ink” drift (optional layer) */
+@keyframes ink-river {
+  0% {
+    transform: translate3d(-4%, 0, 0) rotate(-2deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(3%, -1%, 0) rotate(1deg);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-4%, 0, 0) rotate(-2deg);
+    opacity: 0.35;
+  }
+}
+
+.magic-ink-layer {
+  background: radial-gradient(
+    120% 80% at 20% 60%,
+    rgba(15, 45, 36, 0.16),
+    transparent 55%
+  );
+  animation: ink-river 42s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magic-ink-layer {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .magic-ink-layer {
+    display: none;
+  }
+}
+
+/* GitHub projects grid — skeleton shimmer */
+@keyframes projects-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.projects-skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.projects-skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: projects-shimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-skeleton-shimmer::after {
+    animation: none;
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+}
+
+/* Section change — ink veil + soft blur → focus (fast, non-blocking) */
+@keyframes spell-section-veil {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spell-section-focus {
+  0% {
+    filter: blur(0);
+  }
+  32% {
+    filter: blur(1.5px);
+  }
+  100% {
+    filter: blur(0);
+  }
+}
+
+main#main.spell-section-bridge {
+  animation: spell-section-focus 0.52s var(--ease-out-expo) both;
+}
+
+main#main.spell-section-bridge::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(201, 169, 98, 0.075) 0%, transparent 52%),
+    radial-gradient(ellipse 72% 58% at 50% 48%, rgba(10, 8, 7, 0.12) 0%, transparent 58%);
+  mix-blend-mode: soft-light;
+  animation: spell-section-veil 0.52s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main#main.spell-section-bridge,
+  main#main.spell-section-bridge::before {
+    animation: none !important;
+  }
+}
+
+/* Hero title — “ink reveal” clip (class toggled after entry sequence) */
+@keyframes hero-ink-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    filter: blur(4px);
+  }
+  55% {
+    filter: blur(1px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+  }
+}
+
+.hero-ink-reveal-block {
+  animation: hero-ink-reveal 1.15s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ink-reveal-block {
+    animation: none;
+    clip-path: none;
+    filter: none;
+  }
+}
+
+/* Hall ambience — very slow candle flicker on light shafts */
+@keyframes hall-candle-flicker {
+  0%,
+  100% {
+    opacity: 0.42;
+  }
+  40% {
+    opacity: 0.5;
+  }
+  55% {
+    opacity: 0.44;
+  }
+  72% {
+    opacity: 0.52;
+  }
+}
+
+.academy-candle-flicker {
+  animation: hall-candle-flicker 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-candle-flicker {
+    animation: none;
+    opacity: 0.44;
+  }
+}
+
+/* About — soft library parchment veil */
+.about-scene-parchment::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(232, 220, 196, 0.05) 0%, transparent 32%),
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(201, 169, 98, 0.035), transparent 58%);
+  opacity: 0.95;
+}
+
+/* Hall of recognition — certificate shine sweep */
+@keyframes certificate-shine-pass {
+  0% {
+    transform: translateX(-130%) skewX(-14deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.38;
+  }
+  55% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translateX(220%) skewX(-14deg);
+    opacity: 0;
+  }
+}
+
+.academy-recognition-hall .certificate-shine-card::after {
+  content: "";
+  position: absolute;
+  inset: -45% -35%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    108deg,
+    transparent 40%,
+    rgba(246, 241, 230, 0.09) 50%,
+    transparent 60%
+  );
+  mix-blend-mode: screen;
+  animation: certificate-shine-pass 5.8s ease-in-out infinite;
+}
+
+.academy-recognition-hall .certificate-shine-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.academy-recognition-hall .achievement-cert-grid .certificate-shine-card:nth-child(2)::after {
+  animation-delay: 0.75s;
+}
+.academy-recognition-hall .achievement-cert-grid .certificate-shine-card:nth-child(3)::after {
+  animation-delay: 1.45s;
+}
+.academy-recognition-hall .achievement-cert-grid .certificate-shine-card:nth-child(4)::after {
+  animation-delay: 2.1s;
+}
+.academy-recognition-hall .achievement-cert-grid .certificate-shine-card:nth-child(5)::after {
+  animation-delay: 2.85s;
+}
+.academy-recognition-hall .achievement-cert-grid .certificate-shine-card:nth-child(6)::after {
+  animation-delay: 3.55s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academy-recognition-hall .certificate-shine-card::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Projects — archive document hover */
+.archive-doc-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 38%, var(--card-border));
+  box-shadow:
+    0 1px 0 rgba(255, 248, 230, 0.06) inset,
+    0 22px 56px -32px rgba(201, 169, 98, 0.12);
+}
+
+/* Contact — soft light on the form */
+.contact-chamber-form {
+  position: relative;
+}
+.contact-chamber-form::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 58% at 50% 0%, rgba(201, 169, 98, 0.11), transparent 62%);
+  opacity: 0.55;
+}
+.contact-chamber-form > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-diagonal-rays {
+    animation: none !important;
+  }
+}
+
+/* Hall of recognition — floating trophy (subtle 3D) */
+.hall-trophy-card {
+  perspective: 900px;
+}
+
+.hall-trophy-float {
+  transform-style: preserve-3d;
+  animation: hall-trophy-drift 14s ease-in-out infinite;
+}
+
+@keyframes hall-trophy-drift {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) rotateX(6deg) rotateY(-8deg);
+  }
+  50% {
+    transform: translate3d(-50%, 2px, 0) rotateX(4deg) rotateY(6deg);
+  }
+}
+
+.hall-trophy-card:hover .hall-trophy-float {
+  filter: drop-shadow(0 0 22px rgba(201, 169, 98, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hall-trophy-float {
+    animation: none;
+    transform: translate3d(-50%, 0, 0);
+  }
 }
