@@ -1,16 +1,7 @@
-import { visionUniversities } from "@/lib/content";
 import { skillHouses } from "@/lib/skill-houses";
+import { visionUniversities } from "@/lib/content";
 
-export {
-  getArchetypeProfile,
-  getCareerSimulatorRoadmap,
-  getFutureSimulation,
-  getSkillIntelligence,
-  pathQuizSteps,
-  resolveAcademyArchetype,
-  type AcademyArchetype,
-  type PathQuizChoice,
-} from "@/lib/academy-path-engine";
+const UNI_LIST = visionUniversities.join(", ");
 
 export const sortingHatSuggestedQuestions = [
   "What should I focus on next?",
@@ -18,8 +9,6 @@ export const sortingHatSuggestedQuestions = [
   "What skills are missing in my profile?",
   "How should I prepare for top CS programs?",
 ] as const;
-
-const UNI_LIST = visionUniversities.join(", ");
 
 function norm(s: string) {
   return s.trim().toLowerCase();

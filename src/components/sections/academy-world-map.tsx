@@ -12,71 +12,19 @@ type Pin = {
   sub: string;
   x: string;
   y: string;
-  story: string;
 };
 
 const PINS: Pin[] = [
-  {
-    id: "egypt",
-    label: "Egypt",
-    sub: "Origin · Cairo",
-    x: "54%",
-    y: "46%",
-    story:
-      "Where the arc begins: curiosity sharpened into discipline—early builds, competitions, and the decision to pursue world-class computer science from a home base of relentless craft.",
-  },
-  {
-    id: "arena",
-    label: "Competitions",
-    sub: "SeaPerch · IEEE · challenges",
-    x: "52%",
-    y: "52%",
-    story:
-      "Arenas that test engineering under pressure: robotics lanes, obstacle courses, and community recognition—each win framed as evidence, not ornament.",
-  },
-  {
-    id: "archive",
-    label: "Build archive",
-    sub: "Projects · GitHub",
-    x: "48%",
-    y: "40%",
-    story:
-      "The living folio: repositories read as research documents—abstract, methodology, results—updated as the work evolves. This is the map’s mid-ocean trade route for shipping proof.",
-  },
-  {
-    id: "stanford",
-    label: "Stanford",
-    sub: "Future anchor (west)",
-    x: "14%",
-    y: "38%",
-    story:
-      "A western anchor for research intensity and product impact—kept abstract here as a direction, not a claim. The path is built from artifacts and sustained depth.",
-  },
-  {
-    id: "mit",
-    label: "MIT",
-    sub: "Future anchor (northeast)",
-    x: "26%",
-    y: "36%",
-    story:
-      "A symbol of uncompromising science and systems thinking. The portfolio treats MIT-level work as a bar for clarity: reproducibility, evaluation, and honest limits.",
-  },
-  {
-    id: "harvard",
-    label: "Harvard",
-    sub: "Future anchor (northeast)",
-    x: "29%",
-    y: "33%",
-    story:
-      "Prestige paired with breadth—interdisciplinary signal and communication craft. The map keeps Harvard as a coordinate for long-horizon scholarship, not a trophy sticker.",
-  },
+  { id: "egypt", label: "Egypt", sub: "Home · Cairo", x: "54%", y: "46%" },
+  { id: "mit", label: "MIT", sub: "Future destination", x: "26%", y: "36%" },
+  { id: "harvard", label: "Harvard", sub: "Future destination", x: "27%", y: "34%" },
+  { id: "stanford", label: "Stanford", sub: "Future destination", x: "14%", y: "38%" },
+  { id: "arena", label: "Competitions", sub: "SeaPerch · IEEE · challenges", x: "52%", y: "52%" },
 ];
 
 export function AcademyWorldMap() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState<string | null>(null);
-
-  const activePin = active ? PINS.find((p) => p.id === active) : null;
 
   return (
     <section
@@ -100,12 +48,12 @@ export function AcademyWorldMap() {
             The Scholar&apos;s Atlas
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[var(--foreground-muted)] sm:text-base">
-            Click each beacon: origin, arenas of merit, the build archive, and future anchors—connected as one journey, not scattered pins.
+            Glowing markers trace origins, arenas of competition, and the universities that anchor the long arc ahead.
           </p>
         </motion.div>
 
         <motion.div
-          className="relative mt-10 aspect-[21/10] w-full max-w-5xl overflow-hidden rounded-[var(--radius-xl)] border border-[color-mix(in_oklab,var(--accent)_18%,var(--card-border))] bg-[color-mix(in_oklab,var(--navy-mist)_40%,var(--background))] shadow-[var(--shadow-soft)] sm:mt-12"
+          className="relative mt-10 aspect-[13/10] sm:aspect-[21/10] w-full max-w-5xl overflow-hidden rounded-[var(--radius-xl)] border border-[color-mix(in_oklab,var(--accent)_18%,var(--card-border))] bg-[color-mix(in_oklab,var(--navy-mist)_40%,var(--background))] shadow-[var(--shadow-soft)] sm:mt-12"
           initial={{ opacity: 0, y: reduce ? 0 : 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
@@ -119,44 +67,7 @@ export function AcademyWorldMap() {
             }}
             aria-hidden
           />
-          <svg className="pointer-events-none absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] opacity-[0.22]" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden>
-            <defs>
-              <linearGradient id="mapRoute" x1="0" y1="0" x2="1" y2="0">
-                <stop stopColor="#c9a962" stopOpacity="0.35" />
-                <stop offset="1" stopColor="#a51c30" stopOpacity="0.2" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M 432 166 Q 420 200 416 187 Q 400 150 208 130"
-              fill="none"
-              stroke="url(#mapRoute)"
-              strokeWidth="0.8"
-              strokeDasharray="5 7"
-              opacity="0.55"
-            />
-            <path
-              d="M 416 187 L 384 144"
-              fill="none"
-              stroke="url(#mapRoute)"
-              strokeWidth="0.65"
-              opacity="0.45"
-            />
-            <path
-              d="M 208 130 Q 140 118 112 132"
-              fill="none"
-              stroke="url(#mapRoute)"
-              strokeWidth="0.65"
-              opacity="0.4"
-            />
-            <path
-              d="M 208 130 Q 232 118 232 118"
-              fill="none"
-              stroke="url(#mapRoute)"
-              strokeWidth="0.55"
-              opacity="0.38"
-            />
-          </svg>
-          <svg className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] opacity-[0.16]" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden>
+          <svg className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] opacity-[0.18]" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden>
             <defs>
               <linearGradient id="mapCoast" x1="0" y1="0" x2="1" y2="1">
                 <stop stopColor="#c9a962" stopOpacity="0.35" />
@@ -168,7 +79,11 @@ export function AcademyWorldMap() {
               d="M120 140 Q200 100 320 120 T520 100 Q640 90 720 130 L740 200 Q700 240 620 220 T400 230 Q260 240 160 200 Z"
               opacity="0.6"
             />
-            <path fill="url(#mapCoast)" d="M380 80 Q460 60 540 90 L560 150 Q500 180 420 160 Z" opacity="0.45" />
+            <path
+              fill="url(#mapCoast)"
+              d="M380 80 Q460 60 540 90 L560 150 Q500 180 420 160 Z"
+              opacity="0.45"
+            />
           </svg>
 
           {PINS.map((pin) => (
@@ -192,27 +107,26 @@ export function AcademyWorldMap() {
           ))}
 
           <AnimatePresence>
-            {activePin ? (
+            {active ? (
               <motion.div
-                key={activePin.id}
-                role="dialog"
-                aria-label={`${activePin.label} story`}
+                key={active}
+                role="status"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 4 }}
                 transition={{ duration: 0.25, ease }}
-                className="absolute bottom-4 left-4 right-4 z-[3] max-h-[min(48vh,320px)] overflow-y-auto rounded-2xl border border-[var(--card-border)] bg-[color-mix(in_oklab,var(--background)_88%,black)] p-4 text-left shadow-[var(--shadow-soft)] backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:max-w-none sm:p-5"
+                className="absolute bottom-4 left-4 right-4 z-[3] rounded-2xl border border-[var(--card-border)] bg-[color-mix(in_oklab,var(--background)_88%,black)] p-4 text-left shadow-[var(--shadow-soft)] backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-sm sm:p-5"
               >
-                <p className="font-display text-lg font-semibold text-[var(--foreground)]">{activePin.label}</p>
-                <p className="mt-1 text-sm text-[var(--foreground-muted)]">{activePin.sub}</p>
-                <p className="mt-3 text-sm leading-relaxed text-[color-mix(in_oklab,var(--foreground)_82%,var(--accent))]">{activePin.story}</p>
-                <button
-                  type="button"
-                  className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)] underline-offset-4 hover:underline"
-                  onClick={() => setActive(null)}
-                >
-                  Close story
-                </button>
+                {(() => {
+                  const pin = PINS.find((p) => p.id === active);
+                  if (!pin) return null;
+                  return (
+                    <>
+                      <p className="font-display text-lg font-semibold text-[var(--foreground)]">{pin.label}</p>
+                      <p className="mt-1 text-sm text-[var(--foreground-muted)]">{pin.sub}</p>
+                    </>
+                  );
+                })()}
               </motion.div>
             ) : null}
           </AnimatePresence>

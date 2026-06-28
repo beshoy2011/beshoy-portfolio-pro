@@ -7,6 +7,7 @@ import type { GitHubDashboardRepo } from "@/lib/github-dashboard";
 import { repoToResearchPaper } from "@/lib/research-paper";
 import Link from "next/link";
 import { memo, useMemo } from "react";
+import { AcademyFrame } from "@/components/ui/academy-frame";
 
 const easeOrganic = [0.33, 1, 0.68, 1] as const;
 
@@ -29,7 +30,11 @@ function ResearchPaperRepoCardInner({ repo, index, layoutId }: ResearchPaperRepo
   const homepage = useMemo(() => normalizeHomepage(repo.homepage), [repo.homepage]);
 
   return (
-    <motion.article
+    <AcademyFrame
+      borderIntensity="high"
+      hasLeftAccent={true}
+      hasParchmentTexture={true}
+      role="listitem"
       layout={Boolean(layoutId)}
       layoutId={layoutId}
       initial={{ opacity: 0, y: reduce ? 0 : 14 }}
@@ -44,18 +49,8 @@ function ResearchPaperRepoCardInner({ repo, index, layoutId }: ResearchPaperRepo
         ease: easeOrganic,
       }}
       whileHover={reduce ? {} : { y: -2, transition: { duration: 0.35, ease: easeOrganic } }}
-      className="research-paper-shell research-parchment archive-doc-card group relative flex flex-col overflow-hidden border-2 border-[color-mix(in_oklab,var(--accent)_22%,var(--card-border))] bg-[color-mix(in_oklab,var(--background)_92%,var(--parchment))] p-5 shadow-[0_1px_0_rgba(255,255,255,0.05)_inset,0_12px_40px_-28px_rgba(0,0,0,0.55)] transition-[box-shadow,border-color,transform] duration-500 sm:p-6"
-      role="listitem"
+      className="research-paper-shell research-parchment archive-doc-card group flex flex-col bg-[color-mix(in_oklab,var(--background)_92%,var(--parchment))] p-5 sm:p-6"
     >
-      <div className="pointer-events-none absolute left-0 top-0 h-full w-[3px] bg-gradient-to-b from-[color-mix(in_oklab,var(--accent)_55%,transparent)] via-[color-mix(in_oklab,var(--accent-2)_35%,transparent)] to-transparent opacity-80" aria-hidden />
-
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply"
-        style={{
-          backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 3px)`,
-        }}
-        aria-hidden
-      />
       <div className="pointer-events-none absolute right-4 top-4 text-[color-mix(in_oklab,var(--accent-2)_55%,var(--accent))] opacity-50 sm:right-5 sm:top-5" aria-hidden>
         <Stamp className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.1} />
       </div>
@@ -125,7 +120,7 @@ function ResearchPaperRepoCardInner({ repo, index, layoutId }: ResearchPaperRepo
           </Link>
         ) : null}
       </footer>
-    </motion.article>
+    </AcademyFrame>
   );
 }
 

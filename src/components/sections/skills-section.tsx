@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Gamepad2, Layers, Palette, Sparkles } from "lucide-react";
 import { skillsSectionHeading, skillsSectionIntro } from "@/lib/content";
-import { getSkillIntelligence } from "@/lib/sorting-hat-advisor";
 import { sectionHallLabel } from "@/lib/section-halls";
 import { skillHouses, skillHousesSortedLabel, type SkillHouse } from "@/lib/skill-houses";
+import { AcademyFrame } from "@/components/ui/academy-frame";
 
 const easeOrganic = [0.33, 1, 0.68, 1] as const;
 
@@ -49,8 +49,10 @@ function HouseCard({ house, index }: { house: SkillHouse; index: number }) {
   const Crest = crestMap[house.crest];
 
   return (
-    <motion.article
+    <AcademyFrame
+      role="article"
       data-house={house.id}
+      glowColor="var(--house-glow)"
       initial={{ opacity: 0, y: reduce ? 0 : 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -69,7 +71,7 @@ function HouseCard({ house, index }: { house: SkillHouse; index: number }) {
               transition: { duration: 0.4, ease: easeOrganic },
             }
       }
-      className={`house-card group relative rounded-3xl border bg-[color-mix(in_oklab,var(--background)_55%,black)] p-5 shadow-[0_0_0_1px_rgba(0,0,0,0.35)] backdrop-blur-md transition-[box-shadow] duration-300 sm:p-6 ${
+      className={`house-card group relative rounded-3xl bg-[color-mix(in_oklab,var(--background)_55%,black)] p-5 backdrop-blur-md sm:p-6 ${
         index === 0
           ? "shadow-[0_0_56px_-28px_rgba(201,169,98,0.28)]"
           : "hover:shadow-[0_0_48px_-32px_rgba(165,28,48,0.12)]"
@@ -77,10 +79,6 @@ function HouseCard({ house, index }: { house: SkillHouse; index: number }) {
     >
       <HouseParticles show={!reduce} />
 
-      <div
-        className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-[radial-gradient(circle_at_center,rgba(201,169,98,0.14),transparent_62%)] opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-        aria-hidden
-      />
       <div className="relative flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[0.6rem] font-medium uppercase tracking-[0.2em] text-[var(--foreground-muted)]">{house.motto}</p>
@@ -107,13 +105,12 @@ function HouseCard({ house, index }: { house: SkillHouse; index: number }) {
           </li>
         ))}
       </ul>
-    </motion.article>
+    </AcademyFrame>
   );
 }
 
 export function SkillsSection() {
   const reduce = useReducedMotion();
-  const intel = getSkillIntelligence();
 
   return (
     <section
@@ -142,37 +139,6 @@ export function SkillsSection() {
           <p className="mt-2 font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-[color-mix(in_oklab,var(--accent)_55%,var(--foreground-muted))]">
             {skillHousesSortedLabel}
           </p>
-        </motion.div>
-
-        <motion.div
-          className="mt-8 rounded-2xl border border-[color-mix(in_oklab,var(--accent)_16%,var(--card-border))] bg-[color-mix(in_oklab,var(--background)_88%,var(--surface-walnut))] p-5 shadow-[var(--shadow-soft)] sm:p-6"
-          initial={{ opacity: 0, y: reduce ? 0 : 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: reduce ? 0.2 : 0.52, ease: easeOrganic }}
-        >
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.2em] text-[var(--foreground-muted)]">Skill intelligence</p>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-muted)]">{intel.headline}</p>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {intel.houses.map((h) => (
-              <li
-                key={h.id}
-                className={`rounded-xl border px-4 py-3 text-left ${
-                  h.strength === "high"
-                    ? "border-[color-mix(in_oklab,var(--accent)_40%,transparent)] bg-white/[0.04]"
-                    : h.strength === "stretch"
-                      ? "border-[var(--card-border)] bg-white/[0.02]"
-                      : "border-[var(--card-border)] bg-white/[0.03]"
-                }`}
-              >
-                <p className="font-display text-sm font-semibold text-[var(--foreground)]">{h.name}</p>
-                <p className="mt-1 text-xs leading-relaxed text-[var(--foreground-muted)]">{h.note}</p>
-                <p className="mt-2 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-[color-mix(in_oklab,var(--accent)_70%,var(--foreground-muted))]">
-                  {h.strength === "high" ? "Lead signal" : h.strength === "stretch" ? "Stretch lane" : "Balanced"}
-                </p>
-              </li>
-            ))}
-          </ul>
         </motion.div>
 
         <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:gap-6">

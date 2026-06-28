@@ -4,7 +4,7 @@ import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-mot
 import type { ComponentProps, ReactNode } from "react";
 import { useRef } from "react";
 
-type MagneticButtonProps = ComponentProps<typeof motion.button> & {
+type MagneticButtonProps = ComponentProps<typeof motion.div> & {
   children: ReactNode;
   className?: string;
 };
@@ -19,7 +19,7 @@ export function MagneticButton({
   onPointerLeave,
   ...props
 }: MagneticButtonProps) {
-  const ref = useRef<HTMLButtonElement | null>(null);
+  const ref = useRef<HTMLDivElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const xSpring = useSpring(x, spring);
@@ -27,7 +27,7 @@ export function MagneticButton({
   const transform = useMotionTemplate`translate3d(${xSpring}px, ${ySpring}px, 0)`;
 
   return (
-    <motion.button
+    <motion.div
       ref={ref}
       style={{ transform }}
       whileHover={{ scale: 1.012 }}
@@ -53,6 +53,6 @@ export function MagneticButton({
       {...props}
     >
       {children}
-    </motion.button>
+    </motion.div>
   );
 }

@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  /* Academy of Innovation — walnut halls, parchment light, crimson & antique gold */
-  --background: #0a0807;
-  --surface-walnut: #120d0a;
-  --parchment: #e8dcc4;
-  --foreground: #f6f1e6;
-  --foreground-muted: rgba(246, 241, 230, 0.5);
-  --accent: #c9a962;
-  --accent-2: #a51c30;
-  --accent-emerald: #0f2d24;
-  --accent-bronze: #6b4a2e;
-  --candle-amber: #c4783a;
-  --navy-mist: #0c1218;
-  --ring: rgba(201, 169, 98, 0.45);
-  --card-border: rgba(201, 169, 98, 0.12);
+  /* Elite Academy Light Theme (Parchment & Crimson) by default */
+  --background: #FAF8F5;
+  --surface-walnut: #F5EFE6;
+  --parchment: #FCFAF6;
+  --foreground: #181716;
+  --foreground-muted: rgba(24, 23, 22, 0.55);
+  --accent: #C89B3C; /* Antique Gold */
+  --accent-2: #A51C30; /* Harvard Crimson */
+  --accent-emerald: #1B4235;
+  --accent-bronze: #8C6A4F;
+  --candle-amber: #D47A2A;
+  --navy-mist: #F0ECE4;
+  --ring: rgba(165, 28, 48, 0.25);
+  --card-border: rgba(165, 28, 48, 0.12);
+
+  /* Elite Academy variables */
+  --academy-crimson: #A51C30;
+  --academy-gold: #C89B3C;
+  --academy-walnut: #F5EFE6;
+  --academy-parchment: #FAF8F5;
+  --academy-parchment-muted: #F0ECE4;
 
   /* layout */
   --shell-max: 87.5rem; /* 1400px */
@@ -26,28 +33,71 @@
   --space-gutter-x: clamp(1rem, 4vw, 2.75rem);
 
   /* radii — wireframe: cards 24px, buttons 18px, inputs 20px */
-  --radius-sm: 0.75rem;
-  --radius-md: 1.125rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
 
   /* shadows */
-  --shadow-soft: 0 24px 80px -48px rgba(0, 0, 0, 0.88);
-  --shadow-candle-glow: 0 0 52px -14px rgba(201, 169, 98, 0.28);
-  --shadow-crimson-mist: 0 0 48px -16px rgba(165, 28, 48, 0.22);
+  --shadow-soft: 0 12px 40px -16px rgba(0, 0, 0, 0.12);
+  --shadow-candle-glow: 0 0 36px -12px rgba(165, 28, 48, 0.18);
+  --shadow-crimson-mist: 0 0 28px -10px rgba(165, 28, 48, 0.14);
 
   /* motion (organic “human” pacing) */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-organic: cubic-bezier(0.33, 1, 0.68, 1);
 
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+/* Default Dark Mode (Walnut chamber vibe) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0D0C0B;
+    --surface-walnut: #120D0A;
+    --parchment: #E8DCC4;
+    --foreground: #F6F1E6;
+    --foreground-muted: rgba(246, 241, 230, 0.5);
+    --accent: #C89B3C;
+    --accent-2: #A51C30;
+    --accent-emerald: #0F2D24;
+    --accent-bronze: #6B4A2E;
+    --candle-amber: #C4783A;
+    --navy-mist: #0C1218;
+    --ring: rgba(200, 155, 60, 0.35);
+    --card-border: rgba(200, 155, 60, 0.15);
+
+    --academy-crimson: #A51C30;
+    --academy-gold: #C89B3C;
+    --academy-walnut: #120D0A;
+    --academy-parchment: #E8DCC4;
+    --academy-parchment-muted: #1C1715;
+
+    --shadow-soft: 0 24px 80px -48px rgba(0, 0, 0, 0.88);
+    --shadow-candle-glow: 0 0 52px -14px rgba(200, 155, 60, 0.22);
+    --shadow-crimson-mist: 0 0 48px -16px rgba(165, 28, 48, 0.22);
+
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-academy-crimson: var(--academy-crimson);
+  --color-academy-gold: var(--academy-gold);
+  --color-academy-walnut: var(--academy-walnut);
+  --color-academy-parchment: var(--academy-parchment);
+  --color-card-border: var(--card-border);
+  
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 html {
@@ -865,33 +915,16 @@ main#main.spell-section-bridge::before {
   }
 }
 
-/* Hall of recognition — floating trophy (subtle 3D) */
-.hall-trophy-card {
-  perspective: 900px;
+/* Premium interactive focus rings */
+.focus-ring-premium {
+  outline: none !important;
 }
 
-.hall-trophy-float {
-  transform-style: preserve-3d;
-  animation: hall-trophy-drift 14s ease-in-out infinite;
-}
-
-@keyframes hall-trophy-drift {
-  0%,
-  100% {
-    transform: translate3d(-50%, 0, 0) rotateX(6deg) rotateY(-8deg);
-  }
-  50% {
-    transform: translate3d(-50%, 2px, 0) rotateX(4deg) rotateY(6deg);
-  }
-}
-
-.hall-trophy-card:hover .hall-trophy-float {
-  filter: drop-shadow(0 0 22px rgba(201, 169, 98, 0.35));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hall-trophy-float {
-    animation: none;
-    transform: translate3d(-50%, 0, 0);
-  }
+.focus-ring-premium:focus-visible {
+  outline: none !important;
+  box-shadow: 
+    0 0 0 2px var(--background), 
+    0 0 0 4px var(--accent), 
+    0 0 28px rgba(201, 169, 98, 0.45) !important;
+  border-color: var(--accent) !important;
 }

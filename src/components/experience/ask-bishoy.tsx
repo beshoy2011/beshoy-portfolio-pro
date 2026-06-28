@@ -5,11 +5,13 @@ import { MessageCircle, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { askBishoyEntries } from "@/lib/ask-bishoy-data";
 
+import { usePortfolioExperience } from "@/components/providers/portfolio-experience-context";
+
 const easeOrganic = [0.33, 1, 0.68, 1] as const;
 
 export function AskBishoy() {
   const reduce = useReducedMotion();
-  const [open, setOpen] = useState(false);
+  const { aiMentorOpen: open, setAiMentorOpen: setOpen } = usePortfolioExperience();
   const [activeId, setActiveId] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();

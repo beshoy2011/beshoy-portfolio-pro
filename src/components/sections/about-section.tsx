@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { aboutHeadline, aboutParagraphs, aboutStats } from "@/lib/content";
 import { sectionHallLabel } from "@/lib/section-halls";
+import { AcademyFrame } from "@/components/ui/academy-frame";
 
 const easeOrganic = [0.33, 1, 0.68, 1] as const;
 
@@ -39,26 +40,13 @@ export function AboutSection() {
           </h2>
         </motion.div>
 
-        <motion.div
-          className="relative rounded-[1.35rem] border border-[color-mix(in_oklab,var(--accent)_14%,transparent)] bg-[color-mix(in_oklab,var(--background)_88%,var(--surface-walnut))] p-6 shadow-[var(--shadow-soft)] sm:p-8"
+        <AcademyFrame
+          className="relative bg-[color-mix(in_oklab,var(--background)_88%,var(--surface-walnut))] p-6 sm:p-8"
           initial={{ opacity: 0, y: reduce ? 0 : 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: reduce ? 0.2 : 0.55, ease: easeOrganic }}
         >
-          <div
-            className="pointer-events-none absolute inset-0 rounded-[1.35rem] opacity-[0.35]"
-            style={{
-              backgroundImage: `repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 3px,
-                rgba(0,0,0,0.04) 3px,
-                rgba(0,0,0,0.04) 4px
-              )`,
-            }}
-            aria-hidden
-          />
           <div className="relative flex flex-col gap-6">
             {aboutParagraphs.flatMap((para, pi) =>
               linesFromProse(para).map((line, li) => (
@@ -79,7 +67,7 @@ export function AboutSection() {
               )),
             )}
           </div>
-        </motion.div>
+        </AcademyFrame>
 
         <motion.ul
           className="col-span-full mt-4 grid gap-3 sm:grid-cols-2 lg:mt-8 lg:grid-cols-4"

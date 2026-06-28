@@ -62,7 +62,7 @@ function GithubRepoCardInner({ repo, index, layoutId }: GithubRepoCardProps) {
               transition: { duration: 0.38, ease: easeOrganic },
             }
       }
-      className={`lab-artifact-card group relative rounded-3xl border border-[var(--card-border)] bg-white/[0.025] p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-md transition-[box-shadow,border-color] duration-500 sm:p-7 ${
+      className={`lab-artifact-card group relative rounded-3xl border border-[var(--card-border)] bg-white/[0.025] p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.02)] backdrop-blur-md transition-[box-shadow,border-color] ease-[cubic-bezier(0.33,1,0.68,1)] duration-500 sm:p-7 ${
         index === 0
           ? "border-[color-mix(in_oklab,var(--accent)_26%,white_10%)] shadow-[0_0_48px_-28px_rgba(196,163,90,0.2)]"
           : "hover:border-[color-mix(in_oklab,var(--accent)_18%,white_10%)] hover:shadow-[0_24px_64px_-40px_rgba(158,34,52,0.12)]"
@@ -71,7 +71,7 @@ function GithubRepoCardInner({ repo, index, layoutId }: GithubRepoCardProps) {
       style={{ transformStyle: "preserve-3d" }}
     >
       <div
-        className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity ease-[cubic-bezier(0.33,1,0.68,1)] duration-500 group-hover:opacity-100"
         style={{
           boxShadow: "inset 0 0 0 1px color-mix(in oklab, var(--accent) 18%, transparent), 0 0 40px -12px rgba(196, 163, 90, 0.12)",
         }}
@@ -86,7 +86,7 @@ function GithubRepoCardInner({ repo, index, layoutId }: GithubRepoCardProps) {
             target="_blank"
             rel="noreferrer"
             aria-label={`${repo.name} on GitHub`}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white/85 transition-[transform,background-color] hover:bg-white/[0.08] active:scale-[0.97]"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-white/85 transition-[transform,background-color] ease-[cubic-bezier(0.33,1,0.68,1)] duration-300 hover:bg-white/[0.08] active:scale-[0.97]"
           >
             <GithubIcon className="h-5 w-5" />
           </Link>
@@ -137,7 +137,7 @@ function GithubRepoCardInner({ repo, index, layoutId }: GithubRepoCardProps) {
               href={homepage}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-white/90 transition-[background-color,transform] hover:bg-white/[0.09] active:scale-[0.98] sm:text-sm"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-2xl border border-white/12 bg-white/[0.05] px-4 text-xs font-semibold text-white/90 transition-[background-color,transform] ease-[cubic-bezier(0.33,1,0.68,1)] duration-300 hover:bg-white/[0.09] active:scale-[0.98] sm:text-sm"
             >
               Live demo
               <ArrowUpRight className="h-3.5 w-3.5 opacity-80" aria-hidden />

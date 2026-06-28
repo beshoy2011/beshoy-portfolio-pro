@@ -25,6 +25,33 @@ function scrollToTarget(lenis: ReturnType<typeof useLenis>, id: string) {
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function ReadingProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight <= 0) {
+        setProgress(0);
+        return;
+      }
+      const scrollPercent = (window.scrollY / totalHeight) * 100;
+      setProgress(scrollPercent);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div
+      className="absolute bottom-0 left-0 h-[2.5px] bg-gradient-to-r from-[var(--accent-2)] via-[var(--accent)] to-[var(--accent-2)] transition-[width] duration-75 ease-out shadow-[0_0_8px_rgba(201,169,98,0.75)] transform-gpu"
+      style={{ width: `${progress}%` }}
+      aria-hidden
+    />
+  );
+}
+
 export function Navbar() {
   const lenis = useLenis();
   const reduce = useReducedMotion();
@@ -63,6 +90,7 @@ export function Navbar() {
       <header
         className={`fixed inset-x-0 top-0 z-[120] min-h-[var(--nav-h)] border-b backdrop-blur-xl transition-[background-color,box-shadow,border-color] duration-500 ease-out ${headerSurface}`}
       >
+        <ReadingProgressBar />
         <div className="shell-max flex h-[var(--nav-h)] max-w-[var(--shell-max)] items-center justify-between gap-3 px-[var(--space-gutter-x)]">
           <Link
             href="#home"

@@ -8,18 +8,23 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Gamepad2, Shield } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { HeroBackground } from "@/components/effects/hero-background";
 import { HeroCursorGlow } from "@/components/effects/hero-cursor-glow";
-import { HeroVisualCollage } from "@/components/effects/hero-visual-collage";
 import { MagneticButton } from "@/components/ui/magnetic-button";
+import { AcademyButton } from "@/components/ui/academy-button";
+import {
+  AcademyCrestIcon,
+  AcademyQuillIcon,
+  AcademyLedgerIcon,
+  AcademyMapIcon,
+} from "@/components/ui/academy-icons";
 import {
   heroAtmosphereLabel,
   heroCtaContact,
   heroCtaEnterAcademy,
   heroCtaExploreResearch,
-  heroRoleLine,
   heroTagline,
 } from "@/lib/content";
 import { ACADEMY_ENTRY_TRANSFORMATION_COMPLETE } from "@/lib/academy-entry-events";
@@ -42,12 +47,52 @@ function scrollToTarget(lenis: ReturnType<typeof useLenis>, id: string) {
 
 const easeOrganic = [0.33, 1, 0.68, 1] as const;
 
+// 1. Floating Banner sway element representing Ivy flags
+function AcademicBanner({ side, color }: { side: "left" | "right"; color: "crimson" | "gold" }) {
+  const reduce = useReducedMotion();
+  const bg = color === "crimson" ? "bg-[var(--academy-crimson)]" : "bg-[var(--academy-gold)]";
+  
+  return (
+    <motion.div
+      className={`absolute top-[18%] z-0 hidden w-14 h-64 rounded-b-xl border-x-2 border-b-2 shadow-lg xl:block ${
+        side === "left" ? "left-8 lg:left-14 origin-top-left" : "right-8 lg:right-14 origin-top-right"
+      } ${
+        color === "crimson"
+          ? "border-[color-mix(in_oklab,var(--academy-crimson)_70%,black)]"
+          : "border-[color-mix(in_oklab,var(--academy-gold)_70%,black)]"
+      }`}
+      animate={reduce ? {} : { rotate: side === "left" ? [-1.2, 1.2, -1.2] : [1.2, -1.2, 1.2] }}
+      transition={{ duration: 12 + Math.random() * 4, repeat: Infinity, ease: "easeInOut" }}
+      aria-hidden
+    >
+      <div className={`w-full h-full relative ${bg} overflow-hidden opacity-85`}>
+        {/* Fabric lines */}
+        <div
+          className={`absolute inset-x-1.5 inset-y-0 border-x opacity-25 ${
+            color === "crimson" ? "border-[var(--academy-gold)]" : "border-black/30"
+          }`}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.12] mix-blend-multiply"
+          style={{
+            backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 1px, black 1px, black 2px)"
+          }}
+        />
+        <div className="absolute top-[20%] left-1/2 -translate-x-1/2 text-white/20">
+          <Shield className="w-6 h-6" strokeWidth={1.5} />
+        </div>
+      </div>
+      <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-2.5 bg-[var(--academy-gold)] rounded-b-md" />
+    </motion.div>
+  );
+}
+
 function HeroAcademyEmblem({ awaken }: { awaken: boolean }) {
   const reduce = useReducedMotion();
   const show = reduce || awaken;
   return (
     <div
-      className="pointer-events-none absolute left-1/2 top-[38%] z-0 h-[min(110vw,480px)] w-[min(110vw,480px)] -translate-x-1/2 -translate-y-1/2 md:top-[40%] md:h-[min(92vw,520px)] md:w-[min(92vw,520px)] lg:h-[min(44rem,560px)] lg:w-[min(44rem,560px)]"
+      className="pointer-events-none absolute left-1/2 top-[35%] z-0 h-[min(110vw,460px)] w-[min(110vw,460px)] -translate-x-1/2 -translate-y-1/2 md:top-[36%] md:h-[min(92vw,500px)] md:w-[min(92vw,500px)] lg:h-[min(44rem,540px)] lg:w-[min(44rem,540px)]"
       aria-hidden
     >
       <motion.div
@@ -129,6 +174,15 @@ export function HeroSection() {
   });
   const bgParallax = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -48]);
 
+  // Keynote credential credentials
+  const keynoteBadges = [
+    { text: "Young AI Engineer", Icon: AcademyCrestIcon },
+    { text: "Software Developer", Icon: AcademyQuillIcon },
+    { text: "Game Developer", Icon: Gamepad2 },
+    { text: "From Egypt", Icon: AcademyMapIcon },
+    { text: "4+ Years Programming Experience", Icon: AcademyLedgerIcon }
+  ];
+
   return (
     <section
       ref={heroRef}
@@ -171,6 +225,11 @@ export function HeroSection() {
           }}
         />
       </motion.div>
+
+      {/* Swaying Tapestry Flags */}
+      <AcademicBanner side="left" color="crimson" />
+      <AcademicBanner side="right" color="gold" />
+
       <HeroCursorGlow x={cursorX} y={cursorY} />
 
       <div className="shell-max relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
@@ -182,26 +241,32 @@ export function HeroSection() {
           animate={
             ready ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 12, filter: reduce ? "none" : "blur(8px)" }
           }
-          transition={{ duration: reduce ? 0.2 : 0.72, ease: easeOrganic, delay: reduce ? 0 : ready ? 0.08 : 0 }}
+          transition={{ duration: reduce ? 0.72 : 0.72, ease: easeOrganic, delay: reduce ? 0 : ready ? 0.08 : 0 }}
         >
           {heroAtmosphereLabel}
         </motion.p>
 
+        {/* Large Static Shield Watermark behind the main title */}
+        <div className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-0" aria-hidden>
+          <Shield className="w-80 h-80 text-[var(--academy-gold)]" strokeWidth={0.6} />
+        </div>
+
+        {/* Headline Title */}
         <motion.div
           className="relative z-10"
           initial={false}
           animate={ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: reduce ? 1 : 0.985 }}
           transition={{ duration: reduce ? 0.2 : 0.9, ease: easeOrganic, delay: reduce ? 0 : ready ? 0.06 : 0 }}
         >
-            <h1
-              className={`font-display text-[clamp(2rem,5.8vw+0.4rem,4.5rem)] font-semibold sm:text-[clamp(2.25rem,5vw,4.75rem)] ${ready && !reduce ? "hero-ink-reveal-block" : ""}`}
-            >
-              <span className="sr-only">{siteConfig.name}</span>
-              <span aria-hidden className="inline-flex flex-wrap justify-center gap-x-[0.12em]">
-                {siteConfig.name.split("").map((char, i) => (
+          <h1
+            className={`font-display text-[clamp(2.5rem,7vw,5.5rem)] font-bold tracking-tight text-balance leading-[1.08] ${ready && !reduce ? "hero-ink-reveal-block" : ""}`}
+          >
+            <span className="sr-only">{siteConfig.name}</span>
+            <span aria-hidden className="inline-flex flex-wrap justify-center gap-x-[0.14em]">
+              {siteConfig.name.split("").map((char, i) => (
                 <motion.span
                   key={`${char}-${i}`}
-                  className="inline-block bg-gradient-to-b from-[color-mix(in_oklab,var(--foreground)_96%,var(--accent))] via-[var(--foreground)] to-[color-mix(in_oklab,var(--foreground)_58%,var(--accent-2))] bg-clip-text text-transparent"
+                  className="inline-block bg-gradient-to-b from-[color-mix(in_oklab,var(--foreground)_96%,var(--accent))] via-[var(--foreground)] to-[color-mix(in_oklab,var(--foreground)_62%,var(--accent-2))] bg-clip-text text-transparent"
                   initial={false}
                   animate={
                     ready
@@ -221,19 +286,33 @@ export function HeroSection() {
           </h1>
         </motion.div>
 
-        <motion.p
-          className="relative z-10 mt-4 max-w-[34rem] text-pretty text-[0.9375rem] leading-[1.68] text-[var(--foreground-muted)] sm:mt-5 sm:text-lg sm:leading-[1.7]"
-          initial={false}
-          animate={
-            ready ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 12, filter: reduce ? "none" : "blur(6px)" }
-          }
-          transition={{ duration: reduce ? 0.2 : 0.74, delay: reduce ? 0 : ready ? 0.22 : 0, ease: easeOrganic }}
-        >
-          {heroRoleLine}
-        </motion.p>
+        {/* Centered Keynote Badges Row */}
+        <div className="relative z-10 mt-6 flex flex-wrap justify-center gap-2 max-w-2xl px-2">
+          {keynoteBadges.map((badge, i) => {
+            const Icon = badge.Icon;
+            return (
+              <motion.div
+                key={i}
+                className="flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-white/[0.04] dark:bg-black/25 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-wider text-[color-mix(in_oklab,var(--foreground)_88%,var(--accent))] shadow-[var(--shadow-soft)] backdrop-blur-md select-none transform-gpu"
+                initial={false}
+                animate={
+                  ready ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.85 }
+                }
+                transition={{
+                  duration: 0.45,
+                  delay: reduce ? 0 : ready ? 0.15 + i * 0.06 : 0,
+                  ease: easeOrganic
+                }}
+              >
+                <Icon className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <span>{badge.text}</span>
+              </motion.div>
+            );
+          })}
+        </div>
 
         <motion.p
-          className="relative z-10 mt-5 max-w-xl text-pretty text-sm font-medium leading-[1.75] text-[color-mix(in_oklab,var(--foreground)_78%,var(--accent))] sm:text-[0.9375rem]"
+          className="relative z-10 mt-7 max-w-xl text-pretty text-sm font-medium leading-[1.75] text-[color-mix(in_oklab,var(--foreground)_78%,var(--accent))] sm:text-[0.9375rem]"
           initial={false}
           animate={
             ready ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: 10, filter: reduce ? "none" : "blur(6px)" }
@@ -243,6 +322,7 @@ export function HeroSection() {
           {heroTagline}
         </motion.p>
 
+        {/* Redesigned CTAs using AcademyButton inside MagneticButton */}
         <motion.div
           className="relative z-10 mt-9 flex w-full max-w-xl flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4"
           initial={false}
@@ -251,46 +331,39 @@ export function HeroSection() {
           }
           transition={{ duration: reduce ? 0.2 : 0.76, delay: reduce ? 0 : ready ? 0.34 : 0, ease: easeOrganic }}
         >
-          <MagneticButton
-            type="button"
-            onClick={() => scrollToTarget(lenis, "about")}
-            className="btn-academy-seal group relative inline-flex min-h-[2.75rem] w-full touch-manipulation items-center justify-center overflow-hidden px-7 text-sm font-semibold text-[color-mix(in_oklab,var(--foreground)_94%,var(--accent))] duration-500 sm:min-h-12 sm:w-auto"
-          >
-            <span className="relative z-10">{heroCtaEnterAcademy}</span>
-            <span
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_var(--mx,50%)_var(--my,20%),rgba(201,169,98,0.22),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              aria-hidden
-            />
+          <MagneticButton>
+            <AcademyButton
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto"
+              onClick={() => scrollToTarget(lenis, "about")}
+            >
+              {heroCtaEnterAcademy}
+            </AcademyButton>
           </MagneticButton>
 
-          <MagneticButton
-            type="button"
-            onClick={() => scrollToTarget(lenis, "projects")}
-            className="btn-academy-seal group relative inline-flex min-h-[2.75rem] w-full touch-manipulation items-center justify-center overflow-hidden px-7 text-sm font-semibold text-[color-mix(in_oklab,var(--foreground)_94%,var(--accent))] duration-500 sm:min-h-12 sm:w-auto"
-          >
-            <span className="relative z-10">{heroCtaExploreResearch}</span>
-            <span
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_var(--mx,50%)_var(--my,20%),rgba(201,169,98,0.22),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              aria-hidden
-            />
+          <MagneticButton>
+            <AcademyButton
+              variant="secondary"
+              size="lg"
+              className="w-full sm:w-auto"
+              onClick={() => scrollToTarget(lenis, "projects")}
+            >
+              {heroCtaExploreResearch}
+            </AcademyButton>
           </MagneticButton>
 
-          <MagneticButton
-            type="button"
-            onClick={() => scrollToTarget(lenis, "contact")}
-            className="btn-academy-seal group relative inline-flex min-h-[2.75rem] w-full touch-manipulation items-center justify-center overflow-hidden px-7 text-sm font-semibold text-[color-mix(in_oklab,var(--foreground)_94%,var(--accent))] duration-500 sm:min-h-12 sm:w-auto"
-          >
-            <span className="relative z-10">{heroCtaContact}</span>
-            <span
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_var(--mx,50%)_var(--my,20%),rgba(201,169,98,0.18),transparent_55%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              aria-hidden
-            />
+          <MagneticButton>
+            <AcademyButton
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto"
+              onClick={() => scrollToTarget(lenis, "contact")}
+            >
+              {heroCtaContact}
+            </AcademyButton>
           </MagneticButton>
         </motion.div>
-
-        <div className="relative z-10 mt-14 w-full max-w-md sm:mt-16 md:max-w-lg">
-          <HeroVisualCollage />
-        </div>
       </div>
 
       <motion.button

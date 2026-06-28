@@ -2,12 +2,38 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { GithubIcon, InstagramIcon, LinkedinIcon, TiktokIcon } from "@/components/icons/brand-icons";
 import { ShareAcademyExperience } from "@/components/layout/share-academy-experience";
 import { usePortfolioExperience } from "@/components/providers/portfolio-experience-context";
 import { footerBio } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
+
+function MatriculationLedger() {
+  const [count, setCount] = useState(14382);
+
+  useEffect(() => {
+    const now = new Date();
+    const baseVal = 14382 + Math.floor((now.getTime() % 86400000) / 12000);
+    setCount(baseVal);
+
+    const timer = setInterval(() => {
+      setCount((c) => c + (Math.random() > 0.7 ? 1 : 0));
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/[0.04] bg-white/[0.02] px-3.5 py-1.5 font-mono text-[0.65rem] tracking-wider text-[var(--accent)] shadow-sm select-none transform-gpu">
+      <span className="relative flex h-1.5 w-1.5">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75"></span>
+        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[var(--accent)]"></span>
+      </span>
+      <span>REGISTRY MATRICULATIONS: <strong className="text-white font-bold">{count.toLocaleString()}</strong></span>
+    </div>
+  );
+}
 
 export function Footer() {
   const reduce = useReducedMotion();
@@ -40,7 +66,8 @@ export function Footer() {
         >
           <p className="font-display text-lg font-semibold text-[var(--foreground)]">{siteConfig.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-[var(--foreground-muted)]">{footerBio}</p>
-          <p className="mt-3 text-xs text-[color-mix(in_oklab,var(--foreground-muted)_92%,var(--accent))]">
+          <MatriculationLedger />
+          <p className="mt-4 text-xs text-[color-mix(in_oklab,var(--foreground-muted)_92%,var(--accent))]">
             <button
               type="button"
               onClick={onYearSecretTap}

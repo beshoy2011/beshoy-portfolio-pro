@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useActiveSection } from "@/components/providers/active-section-context";
+import { AcademyWebGLAtmosphere } from "./academy-webgl-atmosphere";
 
 /**
  * Site-wide ambient layer: parchment grain, dust motes, and soft hall light—no cyber grid.
@@ -139,55 +140,7 @@ export function SiteAtmosphere() {
         animate={{ opacity: [0.028, 0.045, 0.032, 0.05, 0.03] }}
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
-      {[0, 1, 2, 3].map((i) => (
-        <motion.div
-          key={`dust-${i}`}
-          className="pointer-events-none absolute top-[8%] hidden h-[72vh] w-px bg-gradient-to-b from-[rgba(246,241,230,0.06)] via-[rgba(201,169,98,0.04)] to-transparent opacity-50 md:block"
-          style={{ left: `${18 + i * 22}%` }}
-          animate={{ y: [0, 10, 0], opacity: [0.22, 0.38, 0.22] }}
-          transition={{
-            duration: 22 + i * 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 1.2,
-          }}
-          aria-hidden
-        />
-      ))}
-      <motion.div
-        className="absolute -left-[20%] top-[-15%] hidden h-[70vmin] w-[70vmin] rounded-full bg-[radial-gradient(circle_at_center,rgba(201,169,98,0.055),transparent_68%)] blur-[100px] md:block"
-        animate={{ x: [0, 12, -6, 0], y: [0, 8, 4, 0], opacity: [0.4, 0.55, 0.48, 0.4] }}
-        transition={{ duration: 48, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <motion.div
-        className="absolute -right-[15%] bottom-[5%] hidden h-[65vmin] w-[65vmin] rounded-full bg-[radial-gradient(circle_at_center,rgba(165,28,48,0.05),transparent_68%)] blur-[110px] md:block"
-        animate={{ x: [0, -14, 8, 0], y: [0, -10, -4, 0], opacity: [0.34, 0.48, 0.4, 0.34] }}
-        transition={{ duration: 56, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-      />
-      <motion.div
-        className="absolute left-[35%] top-[45%] hidden h-[min(50vw,380px)] w-[min(50vw,380px)] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(232,220,196,0.035),transparent_70%)] blur-[90px] md:block"
-        animate={{ scale: [1, 1.06, 0.98, 1], opacity: [0.28, 0.4, 0.34, 0.28] }}
-        transition={{ duration: 36, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-      />
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <motion.span
-          key={i}
-          className={`absolute rounded-full bg-[color-mix(in_oklab,var(--foreground)_14%,var(--accent))] ${i > 3 ? "hidden sm:block" : ""}`}
-          style={{
-            width: 1 + (i % 3),
-            height: 1 + (i % 3),
-            left: `${12 + i * 13}%`,
-            top: `${18 + (i * 9) % 52}%`,
-          }}
-          animate={{ opacity: [0.1, 0.32, 0.1], y: [0, -6, 0] }}
-          transition={{
-            duration: 12 + i * 1.8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 0.85,
-          }}
-        />
-      ))}
+      <AcademyWebGLAtmosphere />
     </div>
   );
 }

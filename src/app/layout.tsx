@@ -13,7 +13,6 @@ import { Navbar } from "@/components/layout/navbar";
 import { SkipLink } from "@/components/layout/skip-link";
 import { ActiveSectionProvider } from "@/components/providers/active-section-context";
 import { GithubReposProvider } from "@/components/providers/github-repos-context";
-import { AcademyProgressProvider } from "@/components/providers/academy-progress-context";
 import { PortfolioExperienceProvider } from "@/components/providers/portfolio-experience-context";
 import { SiteProviders } from "@/components/providers/site-providers";
 import { siteConfig } from "@/lib/site-config";
@@ -66,11 +65,21 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: siteConfig.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: ["/og.png"],
+    creator: "@beshoysimon",
   },
   robots: {
     index: true,
@@ -115,7 +124,6 @@ export default function RootLayout({
         <SiteProviders>
           <ActiveSectionProvider>
             <PortfolioExperienceProvider>
-              <AcademyProgressProvider>
               <GithubReposProvider>
                 <AcademyAmbientAudio />
                 <SiteAtmosphere />
@@ -132,7 +140,6 @@ export default function RootLayout({
                 </div>
                 <ExperienceRoot />
               </GithubReposProvider>
-              </AcademyProgressProvider>
             </PortfolioExperienceProvider>
           </ActiveSectionProvider>
         </SiteProviders>
